@@ -2,6 +2,8 @@
 
 A 2D pixel-art stealth puzzle for the browser. Rob a museum in 20-second loops, where your past runs return as echoes that help you.
 
+**Play it: https://echo-heist-chi.vercel.app**
+
 15 levels, playable with a keyboard or on a phone. Built with [Phaser](https://phaser.io).
 
 ## How to play
