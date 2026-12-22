@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#14141f">
+  <title>Echo Heist</title>
+  <link rel="icon" href="data:,">
+  <script>
+    // Some phones do not report a coarse pointer, so small touch screens count too.
+    const isSmallTouch = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 600;
+    document.documentElement.classList.toggle('mobile', isSmallTouch || matchMedia('(pointer: coarse)').matches);
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <div id="app">
+    <main>
+      <header>
+        <span id="level"></span>
+        <span id="echoes"></span>
+        <span id="loot"></span>
+        <span><span id="time"></span>s</span>
+        <div id="settings">
+          <button id="menu" data-action="menu">Levels</button>
+          <button id="mute"></button>
+        </div>
+      </header>
+      <progress id="bar" aria-label="Time left"></progress>
+      <div id="game"></div>
+      <p id="notice" role="status"></p>
+      <p id="keys">Move: arrows or WASD · Space: keep echo · Z: undo · R: reset · Esc: levels</p>
+    </main>
+    <div id="edit" class="touch">
+      <button data-action="undo">Undo</button>
+      <button data-action="reset">Reset</button>
+    </div>
+    <button id="loop" class="touch" data-action="loop">Loop</button>
+    <div id="pad" class="touch">
+      <button data-dir="up" aria-label="Up">▲</button>
+      <button data-dir="left" aria-label="Left">◀</button>
+      <button data-dir="right" aria-label="Right">▶</button>
+      <button data-dir="down" aria-label="Down">▼</button>
+    </div>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="title" aria-describedby="text">
+      <h1 id="title">Echo Heist</h1>
+      <p id="text"></p>
+      <button id="play">Start</button>
+      <div id="levels"></div>
+    </section>
+  </div>
+</body>
+</html>
