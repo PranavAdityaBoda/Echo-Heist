@@ -3,7 +3,7 @@
 
 export const TICK_MS = 100;
 export const LOOP_TICKS = 200;
-export const CAMERA_TURN_TICKS = 10;
+const CAMERA_TURN_TICKS = 10;
 
 const MOVE_TICKS = 2;
 const PATROL_TICKS = 4;
@@ -30,8 +30,8 @@ export function createState(level, echoInputs = []) {
     player: createThief(start),
     inputs: [], // the player's input on each tick so far
     echoes: echoInputs.map((inputs) => ({ ...createThief(start), inputs })),
-    switches: findTiles(level, 'xyz').map((tile) => ({ ...tile, on: false })),
-    doors: findTiles(level, 'XYZTP').map((tile) => ({ ...tile, open: false })),
+    switches: findTiles(level, 'xy').map((tile) => ({ ...tile, on: false })),
+    doors: findTiles(level, 'XYTP').map((tile) => ({ ...tile, open: false })),
     alarms: findTiles(level, '!').map((tile) => ({ ...tile, on: false })),
     lasers: (level.lasers ?? []).map((laser) => ({ ...laser, beam: [] })),
     cameras: (level.cameras ?? []).map((camera) => ({ ...camera, startDir: camera.dir, sight: [] })),
@@ -81,7 +81,7 @@ export function findTile(level, char) {
   return findTiles(level, char)[0];
 }
 
-export function findTiles({ map }, chars) {
+function findTiles({ map }, chars) {
   return map.flatMap((row, y) => [...row].flatMap((char, x) => (chars.includes(char) ? [{ x, y, char }] : [])));
 }
 

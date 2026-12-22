@@ -1,7 +1,7 @@
 // Each map is 16 by 10 tiles.
 // # wall   p q wall with a painting on it   b plant (blocks movement)
 // S start  $ painting, or the level's loot  E exit   . floor
-// x y z switches   X Y Z doors: a door is open while every switch with its letter is held
+// x y switches   X Y doors: a door is open while every switch with its letter is held
 // T timed door, open between the ticks listed in timer
 // ! alarm: sends an officer out of the police door P, which stays open until the officer is back
 //

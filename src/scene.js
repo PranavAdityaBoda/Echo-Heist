@@ -3,7 +3,7 @@ import { TICK_MS, findTile, ticksToChange } from './sim.js';
 
 export const TILE = 16;
 
-// Frame numbers are listed in SPEC.md.
+// Tiles are listed in assets/README.md.
 const FLOOR = ['urban', 117];
 const WALL_TOP = ['roguelike', 705];
 const WALL_FRONT = ['roguelike', 876];
@@ -14,7 +14,6 @@ const SWITCH_DOOR = { sheet: 'urban', closed: 339, open: 366 };
 const DOORS = {
   X: SWITCH_DOOR,
   Y: SWITCH_DOOR,
-  Z: SWITCH_DOOR,
   T: { sheet: 'roguelike', closed: 264, open: 265 },
   P: { sheet: 'urban', closed: 282, open: 309 },
 };
@@ -25,7 +24,7 @@ const GUARD = {
   right: { idle: 3, walk: [7, 11] },
 };
 const LENS = { up: [0, -4], right: [4, 0], down: [0, 4], left: [-4, 0] };
-const [DARK, YELLOW, PINK, GREEN, RED, BLUE] = [0x14141f, 0xffd34d, 0xff8ad8, 0x7dff9a, 0xff4d4d, 0x4d8dff];
+const [DARK, YELLOW, PINK, RED, BLUE] = [0x14141f, 0xffd34d, 0xff8ad8, 0xff4d4d, 0x4d8dff];
 const BAR_TICKS = 50; // a timed door's bar is full at five seconds or more
 const ECHO_ALPHA = 0.5;
 const EXIT_CLOSED = 283;
@@ -213,11 +212,10 @@ export class GameScene extends Phaser.Scene {
   addSymbol({ x, y, char }, top) {
     const [cx, cy] = [x * TILE + TILE / 2, y * TILE + top];
     const symbol = char.toLowerCase();
-    if (!'xyz'.includes(symbol)) return;
+    if (!'xy'.includes(symbol)) return;
     this.add.rectangle(cx, cy, 8, 6, DARK);
     if (symbol === 'x') this.add.circle(cx, cy, 2, YELLOW);
     if (symbol === 'y') this.add.triangle(cx, cy, 0, 4, 6, 4, 3, 0, PINK);
-    if (symbol === 'z') this.add.rectangle(cx, cy, 4, 4, GREEN);
   }
 
   // No sheet has a diamond that fits, so this one is drawn in code: a dark outline and four facets.
@@ -238,7 +236,7 @@ export class GameScene extends Phaser.Scene {
 }
 
 function isWallTile(char) {
-  return '#pqEXYZTP'.includes(char);
+  return '#pqEXYTP'.includes(char);
 }
 
 function drawAlert(graphics, cx, top, colour) {

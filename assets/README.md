@@ -28,8 +28,6 @@ A tile starts at `x = column * (16 + spacing)`, `y = row * (16 + spacing)`. Kenn
 
 `guard.png` has one direction per column: left, down, up, right. Row 0 is standing and rows 1-2 are the walk.
 
-Draw echoes with the thief sprite at 50% opacity.
-
 ## Tiles
 
 | Object | Sheet | Tile |
@@ -45,4 +43,4 @@ Draw echoes with the thief sprite at 50% opacity.
 | Other paintings | `indoor.png` | `19,12`, `19,14` |
 | Plant | `indoor.png` | `16,0` |
 
-There is no sprite for the laser or the camera. Draw both in `src/scene.js`.
+Lasers, cameras, guns, bullets, alarms and the diamond are drawn in `src/scene.js`.

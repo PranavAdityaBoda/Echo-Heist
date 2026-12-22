@@ -129,7 +129,6 @@ button:active, button.pressed { background: #f5a94c; color: #14141f; }
   top: var(--top);
   left: calc(var(--left) - var(--tile) + var(--spare) / 2);
   width: calc(var(--tile) * 16);
-  max-width: none;
 }
 
 /* Not fully solid: Chrome leaves a black strip under the room when a solid bar covers its top edge. */

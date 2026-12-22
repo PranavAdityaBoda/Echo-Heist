@@ -27,7 +27,7 @@ const HINT_MS = 7000;
 const isMobile = document.documentElement.classList.contains('mobile'); // set in index.html
 
 const ui = Object.fromEntries(
-  ['level', 'echoes', 'time', 'bar', 'loot', 'notice', 'panel', 'title', 'text', 'play', 'levels', 'menu', 'mute']
+  ['level', 'echoes', 'time', 'bar', 'loot', 'notice', 'panel', 'title', 'text', 'play', 'levels', 'mute']
     .map((id) => [id, document.getElementById(id)]),
 );
 
